@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>alperen</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;500;800&family=Manrope:wght@300;500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{min-height:100vh;padding:48px 20px;background:#0f1218;color:#f0f0f4;font-family:Sora,Manrope,system-ui,sans-serif;font-weight:300;line-height:1.6}
+.wrap{position:relative;max-width:1040px;margin:auto;display:grid;grid-template-columns:320px 1fr;gap:24px;align-items:start}
+.panel{background:#171b23;border:1px solid #262c38;border-radius:16px;padding:28px}
+aside{position:sticky;top:24px;text-align:center}
+.photo{position:relative;width:136px;height:136px;margin:6px auto 18px}
+.photo>img,.photo>span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:#2b3445;font-size:52px;font-weight:800}
+.photo>#deco{position:absolute;inset:-10%;width:120%;height:120%;border-radius:0;background:none;pointer-events:none}
+.dot{position:absolute;right:8px;bottom:8px;width:28px;height:28px;border-radius:50%;border:6px solid #171b23;background:#6d6f78;z-index:2}
+.online{background:#3ddc84}.idle{background:#f5b942}.dnd{background:#ff5c6c}
+aside h2{font-size:32px;font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.mut{color:#9d9caa;font-size:14px}
+.live{margin:18px 0;padding:14px;border-radius:14px;background:#10131a;text-align:left;font-size:14px}
+.live b{display:block;font-weight:500}
+.music{display:flex;gap:12px;align-items:center}.music img{width:46px;height:46px;border-radius:8px}
+a.btn{display:block;padding:13px;border-radius:12px;margin-top:10px;text-decoration:none;color:inherit;font-weight:500;font-size:14px;border:1px solid #ffffff22;transition:transform .2s,border-color .2s}
+a.btn.main{background:var(--a);border-color:var(--a);color:#fff}
+a.btn:hover,a.btn:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--a) 78%,#fff)}
+.content{display:grid;gap:20px}
+h1{font-size:clamp(32px,4.6vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-bottom:14px}
+h1 em{font-style:normal;color:color-mix(in srgb,var(--a) 78%,#fff)}
+h3{font-size:19px;font-weight:500;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+ul{list-style:none;color:#c4c3d0;font-size:14px}
+li{padding:8px 0;border-top:1px solid #ffffff12}
+ol{display:grid;gap:14px;list-style:none;counter-reset:s}
+ol li{counter-increment:s;border:0;padding:0 0 0 46px;position:relative}
+ol li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 20%,transparent);color:#cfc8ff;font-weight:500}
+ol b{display:block;font-weight:500;color:#f0f0f4}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}aside{position:static}}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+#langs{position:relative;z-index:2;max-width:1040px;margin:-24px auto 16px;display:flex;justify-content:flex-end;gap:6px}
+#langs button{background:#ffffff0a;color:#9d9caa;border:1px solid #ffffff17;border-radius:99px;padding:5px 14px;font-family:inherit;font-size:12px;cursor:pointer}
+#langs button[aria-pressed=true]{background:color-mix(in srgb,var(--a) 20%,transparent);color:#fff;border-color:color-mix(in srgb,var(--a) 78%,#fff)}
+.panel{overflow:hidden}.content .panel{position:relative}@media(max-width:820px){aside.panel{position:relative;top:0}}
+.cover{position:absolute;inset:0 0 auto;height:96px;background:repeating-linear-gradient(135deg,#1d2738 0 14px,#212d42 14px 28px);border-bottom:3px solid var(--a)}
+aside .photo{margin-top:22px;border-radius:50%;box-shadow:0 0 0 6px #171b23}
+.ico{width:44px;height:44px;padding:10px;margin-bottom:14px;border-radius:12px;background:color-mix(in srgb,var(--a) 12%,transparent);fill:none;stroke:color-mix(in srgb,var(--a) 78%,#fff);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font-size:12px;padding:4px 12px;border-radius:99px;border:1px solid #2f3849;color:#b9c2d3}
+li::before{content:"›";color:color-mix(in srgb,var(--a) 78%,#fff);margin-right:10px;font-weight:800}
+.wrap>aside,.content>*{animation:rise .5s ease both}
+.content>:nth-child(2){animation-delay:.1s}.content>:nth-child(3){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.wrap>aside,.content>*{animation:none}}
+#langs button{display:flex;align-items:center;gap:7px}
+.flag{width:18px;height:12px;border-radius:2px}
+.acts{margin-top:20px;border-top:1px solid #262c38;padding-top:16px;text-align:left;font-size:13px}
+.acts h4{font-size:12px;font-weight:500;color:#9d9caa;margin-bottom:10px}
+.act{display:flex;gap:12px;align-items:center;background:#10131a;border-radius:12px;padding:12px;margin-top:8px;overflow-wrap:anywhere}
+.act img{width:56px;height:56px;border-radius:10px;flex:none}
+.act div{min-width:0}.act b,.act span{display:block}.act b{font-weight:500}.act span:empty{display:none}
+aside.panel{position:static}
+@media(max-width:820px){aside.panel{position:relative}}
+#langs button{position:relative;overflow:hidden;justify-content:center;width:64px;height:34px;padding:0;border-radius:8px;border:2px solid #262c38;color:#fff;font-weight:800;font-size:13px;opacity:.65}
+#langs button[aria-pressed=true]{border-color:#fff;opacity:1}
+#langs button:hover{opacity:1}
+#langs .flag{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+#langs span{position:relative;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 2px #000}
+#langs button[aria-pressed=true] .flag{animation:wave 1.4s ease-in-out infinite alternate}
+#langs button[aria-pressed=true]::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(100deg,#0000 0,#fff5 12px,#0000 24px,#0005 36px,#0000 48px);animation:ripple 1.2s linear infinite}
+#langs span{z-index:1}
+@keyframes wave{from{transform:scale(1.25) skewY(-5deg)}to{transform:scale(1.25) skewY(5deg)}}
+@keyframes ripple{from{background-position:0 0}to{background-position:97.500px 0}}
+@media(prefers-reduced-motion:reduce){#langs button .flag,#langs button::after{animation:none!important}}
+.server{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;padding:20px 28px}
+.server img{width:56px;height:56px;border-radius:16px}.server b{display:block;font-weight:500;font-size:18px}
+.server .go{margin-left:auto;font-size:22px;color:color-mix(in srgb,var(--a) 78%,#fff)}
+.g{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:6px}
+:root{--a:#3b82f6}
+.content .panel{border-top:2px solid color-mix(in srgb,var(--a) 45%,#262c38)}
+a.live.music{color:inherit;text-decoration:none;border:1px solid #1db95455}
+a.live.music:hover{border-color:#1db954}
+.sp{display:block;color:#1db954;font-weight:500;font-size:12px;margin-top:4px}
+a.btn.jam{background:#1db954;border-color:#1db954;color:#06210f}
+</style>
+</head>
+<body>
+<nav id="langs" aria-label="Language"><button data-lang="en"><svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#c8102e" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="6.6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg><span>EN</span></button><button data-lang="tr"><svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><path fill="#e30a17" d="M0 0h30v20H0z"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.3" cy="10" r="4" fill="#e30a17"/><path fill="#fff" d="m14.5 10 5.200-1.700-3.200 4.400V7.300l3.200 4.400z"/></svg><span>TR</span></button><button data-lang="de"><svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h30v7H0z"/><path fill="#d00" d="M0 6.670h30v6.700H0z"/><path fill="#ffce00" d="M0 13.300h30V20H0z"/></svg><span>DE</span></button><button data-lang="es"><svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><path fill="#aa151b" d="M0 0h30v20H0z"/><path fill="#f1bf00" d="M0 5h30v10H0z"/></svg><span>ES</span></button><button data-lang="ru"><svg class="flag" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0h30v7H0z"/><path fill="#0039a6" d="M0 6.67h30v6.7H0z"/><path fill="#d52b1e" d="M0 13.3h30V20H0z"/></svg><span>RU</span></button></nav>
+<div class="wrap">
+<aside class="panel">
+  <div class="cover"></div>
+  <div class="photo"><span id="letter">A</span><img id="avatar" alt="Discord avatar" hidden><img id="deco" alt="" hidden><i class="dot" id="dot"></i></div>
+  <h2 id="name">alperen</h2><p class="mut" id="user">@alperenuu</p>
+  <p class="mut" id="clock"></p>
+  <div class="live"><b id="status">Connecting...</b><span id="activity" class="mut"></span></div>
+  <a class="live music" id="music" target="_blank" rel="noopener" hidden><img id="art" alt=""><div><span class="mut" data-t="listen">Listening to Spotify</span><b id="song"></b><span id="artist" class="mut"></span><span class="sp" data-t="openSp">▶ Open in Spotify</span></div></a>
+  <a class="btn main" href="https://discord.gg/wYGA7WXg6V" target="_blank" rel="noopener" data-t="join">Join alperen's workshop</a>
+  <a class="btn jam" id="jam" target="_blank" rel="noopener" data-t="jam" hidden>🎧 Join my Spotify Jam</a>
+  <a class="btn" id="profile" target="_blank" rel="noopener" data-t="profile">My Discord profile</a>
+  <div class="acts"><h4 data-t="actTitle">Current activity</h4><div id="acts"></div></div>
+  <p id="idline" hidden></p>
+</aside>
+<main class="content">
+  <section class="panel">
+    <h1 data-t="title"><em>EUP</em> and <em>vehicle mods</em> for GTA V and FiveM</h1>
+    <p class="mut" data-t="intro">I'm Alperen. For about three years I've been building vehicle mods and clothing packs for law enforcement in GTA V. The mods I make are free to use.</p>
+    <div class="tags"><span>GTA V</span><span>FiveM</span><span>EUP</span><span>Liveries</span></div>
+  </section>
+  <div class="two">
+    <section class="panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.500-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>EUP</h3><ul><li data-t="u1">Law enforcement uniforms</li><li data-t="u2">Vests, belts and gear pieces</li><li data-t="u3">Logo, badge and texture edits</li></ul></section>
+    <section class="panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2.500-5h13L21 12v4z"/><path d="M3 12h18M6 16v3M18 16v3"/></svg><h3 data-t="veh">Vehicle mods</h3><ul><li data-t="v1">Law enforcement vehicle liveries</li><li data-t="v2">Parts and equipment edits</li><li data-t="v3">FiveM conversion and tuning</li></ul></section>
+  </div>
+  <a class="panel server" id="server" href="https://discord.gg/wYGA7WXg6V" target="_blank" rel="noopener" hidden>
+    <img id="srvIcon" alt=""><div><b id="srvName"></b><span class="mut"><i class="g"></i><span id="srvOnline"></span> <span data-t="srvOn">online</span> · <span id="srvTotal"></span> <span data-t="members">members</span></span></div><span class="go">↗</span></a>
+  <p class="mut" data-t="legal">Not affiliated with Rockstar Games, Take-Two or Cfx.re.</p>
+</main>
+</div>
+<script>
+// Spotify Jam davet bağlantını tırnakların arasına yapıştır (boşsa buton gizli kalır)
+const JAM_LINK = "";
+const ID = "1248405305990054031";
+const $ = s => document.getElementById(s);
+const L = {"en": {"join": "Join alperen's workshop", "profile": "My Discord profile", "title": "<em>EUP</em> and <em>vehicle mods</em> for GTA V and FiveM", "intro": "I'm Alperen. For about three years I've been building vehicle mods and clothing packs for law enforcement in GTA V. The mods I make are free to use.", "veh": "Vehicle mods", "u1": "Law enforcement uniforms", "u2": "Vests, belts and gear pieces", "u3": "Logo, badge and texture edits", "v1": "Law enforcement vehicle liveries", "v2": "Parts and equipment edits", "v3": "FiveM conversion and tuning", "legal": "Not affiliated with Rockstar Games, Take-Two or Cfx.re.", "conn": "Connecting...", "playing": "Playing: ", "fail": "Could not load Discord data", "nolan": "Account not found on the Lanyard server.", "neterr": "Connection problem: ", "listen": "Listening to Spotify", "online": "Online", "idle": "Idle", "dnd": "Do Not Disturb", "offline": "Offline", "actTitle": "Current activity", "noAct": "No activity right now.", "min": "min", "members": "members", "srvOn": "online", "openSp": "▶ Open in Spotify", "jam": "🎧 Join my Spotify Jam"}, "tr": {"join": "alperen's workshop'a katıl", "profile": "Discord profilim", "title": "GTA V ve FiveM için <em>EUP</em> ve <em>araç modları</em>", "intro": "Ben Alperen. Yaklaşık üç yıldır GTA V için araç modları ve kolluk kuvvetlerine özel kıyafet paketleri hazırlıyorum. Yaptığım modları da ücretsiz kullanıma sunuyorum.", "veh": "Araç modları", "u1": "Kolluk kuvvetleri üniformaları", "u2": "Yelek, kemer ve ekipman parçaları", "u3": "Logo, arma ve doku düzenlemeleri", "v1": "Kolluk kuvvetleri araç kaplamaları", "v2": "Parça ve donanım düzenlemeleri", "v3": "FiveM'e uyarlama ve ayar", "legal": "Rockstar Games, Take-Two veya Cfx.re ile bağlantılı değildir.", "conn": "Bağlanıyor...", "playing": "Oynuyor: ", "fail": "Discord bilgisi alınamadı", "nolan": "Hesap Lanyard sunucusunda bulunamadı.", "neterr": "Bağlantı sorunu: ", "listen": "Spotify dinliyor", "online": "Çevrimiçi", "idle": "Boşta", "dnd": "Rahatsız etmeyin", "offline": "Çevrimdışı", "actTitle": "Şu anki etkinlik", "noAct": "Şu an bir etkinlik yok.", "min": "dk", "members": "üye", "srvOn": "çevrimiçi", "openSp": "▶ Spotify'da aç", "jam": "🎧 Spotify Jam'ime katıl"}, "de": {"join": "alperen's workshop beitreten", "profile": "Mein Discord-Profil", "title": "<em>EUP</em> und <em>Fahrzeugmods</em> für GTA V und FiveM", "intro": "Ich bin Alperen. Seit etwa drei Jahren baue ich Fahrzeugmods und Kleidungspakete für die Polizei in GTA V und stelle meine Mods kostenlos zur Verfügung.", "veh": "Fahrzeugmods", "u1": "Polizeiuniformen", "u2": "Westen, Gürtel und Ausrüstungsteile", "u3": "Anpassung von Logos, Abzeichen und Texturen", "v1": "Designs für Polizeifahrzeuge", "v2": "Anpassung von Teilen und Ausrüstung", "v3": "FiveM-Konvertierung und Tuning", "legal": "Nicht mit Rockstar Games, Take-Two oder Cfx.re verbunden.", "conn": "Verbinden...", "playing": "Spielt: ", "fail": "Discord-Daten konnten nicht geladen werden", "nolan": "Konto nicht auf dem Lanyard-Server gefunden.", "neterr": "Verbindungsproblem: ", "listen": "Hört Spotify", "online": "Online", "idle": "Abwesend", "dnd": "Bitte nicht stören", "offline": "Offline", "actTitle": "Aktuelle Aktivität", "noAct": "Zurzeit keine Aktivität.", "min": "Min.", "members": "Mitglieder", "srvOn": "online", "openSp": "▶ In Spotify öffnen", "jam": "🎧 Meinem Spotify Jam beitreten"}, "es": {"join": "Únete a alperen's workshop", "profile": "Mi perfil de Discord", "title": "<em>EUP</em> y <em>mods de vehículos</em> para GTA V y FiveM", "intro": "Soy Alperen. Desde hace unos tres años creo mods de vehículos y paquetes de ropa policial para GTA V. Los mods que hago son de uso gratuito.", "veh": "Mods de vehículos", "u1": "Uniformes policiales", "u2": "Chalecos, cinturones y equipamiento", "u3": "Edición de logotipos, placas y texturas", "v1": "Diseños para vehículos policiales", "v2": "Edición de piezas y equipamiento", "v3": "Conversión y ajuste para FiveM", "legal": "Sin afiliación con Rockstar Games, Take-Two ni Cfx.re.", "conn": "Conectando...", "playing": "Jugando: ", "fail": "No se pudieron cargar los datos de Discord", "nolan": "Cuenta no encontrada en el servidor de Lanyard.", "neterr": "Problema de conexión: ", "listen": "Escuchando Spotify", "online": "En línea", "idle": "Ausente", "dnd": "No molestar", "offline": "Desconectado", "actTitle": "Actividad actual", "noAct": "No hay actividad ahora.", "min": "min", "members": "miembros", "srvOn": "en línea", "openSp": "▶ Abrir en Spotify", "jam": "🎧 Únete a mi Jam de Spotify"}, "ru": {"join": "Вступить в alperen's workshop", "profile": "Мой профиль Discord", "title": "<em>EUP</em> и <em>моды на транспорт</em> для GTA V и FiveM", "intro": "Я Альперен. Уже около трёх лет я делаю моды на транспорт и наборы одежды для правоохранительных органов в GTA V. Свои моды я предоставляю бесплатно.", "veh": "Моды на транспорт", "u1": "Униформа правоохранительных органов", "u2": "Жилеты, ремни и элементы экипировки", "u3": "Доработка логотипов, значков и текстур", "v1": "Ливреи для полицейских машин", "v2": "Доработка деталей и оборудования", "v3": "Конвертация и настройка для FiveM", "legal": "Не связано с Rockstar Games, Take-Two или Cfx.re.", "conn": "Подключение...", "playing": "Играет: ", "fail": "Не удалось загрузить данные Discord", "nolan": "Аккаунт не найден на сервере Lanyard.", "neterr": "Проблема с подключением: ", "listen": "Слушает Spotify", "online": "В сети", "idle": "Не активен", "dnd": "Не беспокоить", "offline": "Не в сети", "actTitle": "Текущая активность", "noAct": "Сейчас нет активности.", "min": "мин", "members": "участников", "srvOn": "в сети", "openSp": "▶ Открыть в Spotify", "jam": "🎧 Присоединиться к моему Spotify Jam"}};
+let lang = "en";
+try{ const saved = localStorage.getItem("lang") || navigator.language.slice(0,2); if(L[saved]) lang = saved; }catch(e){}
+const t = k => L[lang][k];
+$("profile").href = "https://discord.com/users/" + ID;
+$("idline").textContent = ID;
+if(JAM_LINK){ $("jam").href = JAM_LINK; $("jam").hidden = false; }
+
+function imageUrl(a){
+  const key = a.assets && a.assets.large_image;
+  if(!key) return "";
+  if(key.startsWith("mp:")) return "https://media.discordapp.net/" + key.slice(3);
+  if(key.startsWith("spotify:")) return "https://i.scdn.co/image/" + key.slice(8);
+  return a.application_id ? `https://cdn.discordapp.com/app-assets/${a.application_id}/${key}.png` : "";
+}
+const icons = {};
+function appIcon(id){
+  return icons[id] ||= fetch(`https://discord.com/api/v10/applications/${id}/rpc`).then(r => r.json())
+    .then(d => d.icon ? `https://cdn.discordapp.com/app-icons/${id}/${d.icon}.png?size=128` : "").catch(() => "");
+}
+function gameImage(a, src){
+  const img = Object.assign(document.createElement("img"), {alt:a.name});
+  img.hidden = true;
+  img.onload = () => img.hidden = false;
+  const fallback = () => {
+    img.onerror = () => img.hidden = true;
+    if(a.application_id) appIcon(a.application_id).then(u => { if(u) img.src = u; });
+  };
+  if(src){ img.onerror = fallback; img.src = src; } else fallback();
+  return img;
+}
+function showActivities(list){
+  const el = (tag, text, cls) => Object.assign(document.createElement(tag), {textContent:text || "", className:cls || ""});
+  const items = list.filter(a => !(a.name === "Spotify" && a.type === 2)).map(a => {
+    const row = el("div", "", "act"), info = el("div"), src = imageUrl(a);
+    if(a.type !== 4) row.append(gameImage(a, src));
+    if(a.type === 4){
+      info.append(el("b", [a.emoji && !a.emoji.id ? a.emoji.name : "", a.state].filter(Boolean).join(" ")));
+    } else {
+      info.append(el("b", a.name), el("span", a.details, "mut"), el("span", a.state, "mut"));
+      const start = a.timestamps && a.timestamps.start;
+      if(start) info.append(el("span", "⏱ " + Math.max(0, Math.floor((Date.now() - start) / 60000)) + " " + t("min"), "mut"));
+    }
+    row.append(info);
+    return row;
+  });
+  $("acts").replaceChildren(...(items.length ? items : [el("p", t("noAct"), "mut")]));
+}
+async function refresh(){
+  try{
+    const res = await (await fetch("https://api.lanyard.rest/v1/users/" + ID)).json();
+    if(!res.success) throw new Error(res.error.code);
+    const d = res.data, u = d.discord_user;
+    $("name").textContent = u.global_name || u.username;
+    $("user").textContent = "@" + u.username;
+    if(u.avatar){
+      $("avatar").src = `https://cdn.discordapp.com/avatars/${ID}/${u.avatar}.${u.avatar.startsWith("a_")?"gif":"png"}?size=256`;
+      $("avatar").hidden = false; $("letter").hidden = true;
+    }
+    const deco = u.avatar_decoration_data;
+    if(deco){ $("deco").src = `https://cdn.discordapp.com/avatar-decoration-presets/${deco.asset}.png?size=256`; $("deco").hidden = false; }
+    else $("deco").hidden = true;
+    $("dot").className = "dot " + d.discord_status;
+    $("status").textContent = t(d.discord_status) || t("offline");
+    $("activity").textContent = "";
+    showActivities(d.activities);
+    const s = d.listening_to_spotify && d.spotify;
+    $("music").hidden = !s;
+    if(s){ $("art").src = s.album_art_url || ""; $("song").textContent = s.song; $("artist").textContent = s.artist; $("music").href = "https://open.spotify.com/track/" + s.track_id; }
+  }catch(e){
+    $("status").textContent = t("fail");
+    $("acts").replaceChildren();
+    $("activity").textContent = e.message === "user_not_monitored" ? t("nolan") : t("neterr") + e.message;
+  }
+}
+function setLang(code){
+  lang = code;
+  try{ localStorage.setItem("lang", code); }catch(e){}
+  document.documentElement.lang = code;
+  document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = t(el.dataset.t));
+  document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === code));
+  refresh();
+}
+document.querySelectorAll("#langs button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+$("status").textContent = t("conn");
+setLang(lang);
+const tick = () => $("clock").textContent = "🕒 " + new Date().toLocaleTimeString("tr-TR",{timeZone:"Europe/Istanbul",hour:"2-digit",minute:"2-digit"}) + " · UTC+3";
+tick(); setInterval(tick, 10000);
+fetch("https://discord.com/api/v10/invites/wYGA7WXg6V?with_counts=true").then(r => r.json()).then(d => {
+  if(!d.guild) return;
+  $("srvName").textContent = d.guild.name;
+  $("srvOnline").textContent = d.approximate_presence_count;
+  $("srvTotal").textContent = d.approximate_member_count;
+  if(d.guild.icon) $("srvIcon").src = `https://cdn.discordapp.com/icons/${d.guild.id}/${d.guild.icon}.png?size=128`;
+  else $("srvIcon").hidden = true;
+  $("server").hidden = false;
+}).catch(() => {});
+setInterval(refresh, 15000);
+</script>
+</body>
+</html>
